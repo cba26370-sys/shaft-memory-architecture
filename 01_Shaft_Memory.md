@@ -178,4 +178,21 @@ Research on autobiographical memory suggests power-law retention (fast early los
 
 *Disclosure: The concepts and design decisions are the author's. The text was drafted in English with the assistance of Claude (Anthropic) from the author's design notes; parts of the design were stress-tested in discussion with Claude and with Muse (Meta). The author is responsible for the content.*
 
-*Background references (well-known works, cited for orientation only): Ebbinghaus, H. (1885) on forgetting; Hebb, D. O. (1949), The Organization of Behavior; McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995) on complementary learning systems; Hu, E. et al. (2021), LoRA: Low-Rank Adaptation of Large Language Models.*
+## Inspirations and related work
+
+**Direct inspirations (ideas the design borrowed from):**
+- **NVIDIA HBM stacked memory** — the image of vertically stacked layers joined through the stack inspired turning five independent memory layers into one continuous "shaft".
+- **Claude's memory feature (Anthropic)** — how persistent, explicitly saved memories are stored informed the "remember this" flag.
+- **Zep (temporal knowledge graph memory for agents)** — the idea of facts carrying valid-from / superseded-at times informed the v1.1 validity periods.
+- **The author's own recall process** — "pour out the box, scan summaries, follow the line that fits, branch" informed summary-first recall.
+- **Neuroscience of memory:** Hebbian learning (Hebb, 1949: connections used together strengthen) for the link layer; complementary learning systems (McClelland, McNaughton & O'Reilly, 1995: fast episodic store + slow integrating store) for curve-plus-links and consolidation; the synaptic homeostasis hypothesis (Tononi & Cirelli) for the idea that sleep rescales connections so strong links cannot monopolize; the forgetting curve (Ebbinghaus, 1885) and later findings that autobiographical memory follows power-law retention, with childhood amnesia and a reminiscence bump, for decay design and for protecting a companion's earliest period.
+- **Event sourcing** (Fowler, 2005) — the append-only ledger and rebuild pattern.
+- **LoRA** (Hu et al., 2021) — the lightweight per-user adapter assumed for internalization.
+
+**Related work found during the design discussion (independent, not sources of the design):**
+- Recent research on "sleep" phases for LLMs that pause input and consolidate memory against catastrophic forgetting, including work from Google Research (2026) and an independent local sleep–wake LoRA consolidation project (2026).
+- The open-source **DAI** project (github.com/iSonik/DAI): a local model that updates its own weights through sleep cycles, self-tests changes and rolls back on regression.
+- 2026 preprints on agent memory: emotion signals used as gating weights for slow-decay channels; learned "what to remember" scoring in which reliability, emotional intensity and self/user relevance weigh most; **ZifaMem** (emotion tagged into companion memories, peaks promoted to long-term); **GAAMA** (raw conversation kept verbatim beneath an association graph); **REMem** (time-stamped summaries and facts linked in a hybrid memory graph).
+- Cognitive architectures (SOAR, ACT-R) and recent work applying their design patterns to LLM agents.
+
+Most 2026 items above are preprints and were not peer-reviewed at the time of writing; exact titles and authors should be checked against the originals before citing.

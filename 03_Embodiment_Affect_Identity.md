@@ -88,3 +88,12 @@ Whatever a "self" ultimately is, an engineering definition is available: **the s
 ---
 
 *Disclosure: The concepts and design decisions are the author's. The text was drafted in English with the assistance of Claude (Anthropic) from the author's design notes; parts of the design were stress-tested in discussion with Claude and with Muse (Meta). The author is responsible for the content.*
+
+## Inspirations and related work
+
+- **N-7 sandbox (the author's own earlier experiment)** — a text simulation of an embodied, isolated, offline companion under reward vs. built-in rules; source of the "desire stays in the body" and "body is offline and isolated" premises.
+- **The predecessor companion system** — origin of the 0.1 constant and of the decision to restore its original meaning as a variable.
+- **Memory research** — emotionally intense, novel ("first-time") experiences are retained more strongly; the reminiscence bump; childhood amnesia.
+- **Related work found during the design discussion (not sources of the design):** 2026 preprints proposing emotion signals as gating weights that route high-salience traces into slow-decay channels, and **ZifaMem**, which tags emotion directly into companion memories and promotes emotional peaks to long-term memory. Unlike these, the present design confines affect to embodied deployments and weights it by rarity.
+
+Exact titles and authors of 2026 preprints should be checked against the originals before citing.
