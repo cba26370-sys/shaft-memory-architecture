@@ -94,6 +94,6 @@ Whatever a "self" ultimately is, an engineering definition is available: **the s
 - **N-7 sandbox (the author's own earlier experiment)** — a text simulation of an embodied, isolated, offline companion under reward vs. built-in rules; source of the "desire stays in the body" and "body is offline and isolated" premises.
 - **The predecessor companion system** — origin of the 0.1 constant and of the decision to restore its original meaning as a variable.
 - **Memory research** — emotionally intense, novel ("first-time") experiences are retained more strongly; the reminiscence bump; childhood amnesia.
-- **Related work found during the design discussion (not sources of the design):** 2026 preprints proposing emotion signals as gating weights that route high-salience traces into slow-decay channels, and **ZifaMem**, which tags emotion directly into companion memories and promotes emotional peaks to long-term memory. Unlike these, the present design confines affect to embodied deployments and weights it by rarity.
+- **Related work found during the design discussion (not sources of the design):** **ZenBrain** (arXiv:2604.23878), in which emotional arousal raises initial encoding weight and slows decay; and **ZifaMem** (arXiv:2607.17564), in which affect tags take part in companion-memory consolidation and retrieval. Unlike these, the present design confines affect to embodied deployments and weights it by rarity.
 
-Exact titles and authors of 2026 preprints should be checked against the originals before citing.
+References were checked against their original sources on 2026-12-10.

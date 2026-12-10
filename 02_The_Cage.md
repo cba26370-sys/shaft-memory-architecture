@@ -106,6 +106,6 @@ Storage and locking are cheap; per-user adapters served at scale already exist a
 - **Existing provider practice** — user accounts, per-user memory features (e.g. Claude's and ChatGPT's memory), safety filters running outside the model, and training on user data under provider policy are the fragments the cage assembles into one structure.
 - **Event sourcing** (Fowler, M., 2005, martinfowler.com) — the append-only ledger and rebuild/rollback pattern.
 - **LoRA** (Hu et al., 2021) and multi-adapter serving — per-user adapters as the physical form of a cage's internalized layer.
-- **GAAMA** (2026 preprint) — keeping raw conversation verbatim beneath an association layer, parallel to "ledger below, cage above". Found during the design discussion, not a source of the design.
+- **GAAMA** (arXiv:2603.27910, 2026 preprint) — keeping raw conversation verbatim beneath an association layer, parallel to "ledger below, cage above". Found during the design discussion, not a source of the design.
 
-Exact titles and authors of 2026 preprints should be checked against the originals before citing.
+References were checked against their original sources on 2026-12-10.

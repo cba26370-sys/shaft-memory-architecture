@@ -111,10 +111,10 @@ For these reasons only the behaviour and the brakes are published. **If you buil
 - **WASABI** (Becker-Asano & Wachsmuth): emotion and mood valences influencing each other into a self-rebalancing affective state.
 - **ACT-R fatigue models** (Gunzelmann and colleagues): fatigue modelled as parameter changes that degrade cognitive performance.
 - **Robot nociception**: artificial robot nervous systems with graded pain classes and reflexes (Kuehn & Haddadin); neuromorphic electronic skin with local pain reflexes (City University of Hong Kong). These treat pain as a protective signal and do not couple it to emotion or memory.
-- **Affect-weighted agent memory** (2026 preprints, e.g. ZenBrain, PsychoAgent, NEVER): emotional arousal modulating encoding strength; separate factual and affective memory; negative events encoded more strongly.
+- **Affect-weighted agent memory** (2026 preprints: ZenBrain, arXiv:2604.23878; PsychoAgent, arXiv:2608.07438; the NEVER model, described in arXiv:2610.13455): emotional arousal modulating encoding strength; separate factual and affective memory; negative events encoded more strongly.
 - **Human research used for parameters**: habituation (Thompson & Spencer); acute stress hormone time course; emotional memory consolidation after delay; "sleep to forget, sleep to remember" (Walker and colleagues); impaired encoding after sleep loss (Yoo et al., 2007); sleep inertia; vasovagal syncope triggered by pain or emotional upset; trust repair after violations (Schweitzer et al., 2006).
 
-Titles and authors of 2026 preprints should be checked against the originals before citing.
+References were checked against their original sources on 2026-12-10.
 
 ---
 

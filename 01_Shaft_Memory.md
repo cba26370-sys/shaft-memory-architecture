@@ -190,9 +190,12 @@ Research on autobiographical memory suggests power-law retention (fast early los
 - **LoRA** (Hu et al., 2021) — the lightweight per-user adapter assumed for internalization.
 
 **Related work found during the design discussion (independent, not sources of the design):**
-- Recent research on "sleep" phases for LLMs that pause input and consolidate memory against catastrophic forgetting, including work from Google Research (2026) and an independent local sleep–wake LoRA consolidation project (2026).
-- The open-source **DAI** project (github.com/iSonik/DAI): a local model that updates its own weights through sleep cycles, self-tests changes and rolls back on regression.
-- 2026 preprints on agent memory: emotion signals used as gating weights for slow-decay channels; learned "what to remember" scoring in which reliability, emotional intensity and self/user relevance weigh most; **ZifaMem** (emotion tagged into companion memories, peaks promoted to long-term); **GAAMA** (raw conversation kept verbatim beneath an association graph); **REMem** (time-stamped summaries and facts linked in a hybrid memory graph).
+- Google Research and Cornell University's "Sleep" paradigm for LLMs (Google Research blog, 27 Oct 2026; arXiv:2606.03979): the model pauses new input and consolidates memory into weights, aiming to avoid catastrophic forgetting.
+- The open-source **DAI** project (github.com/iSonik/DAI): a local model that updates its own weights through sleep cycles and tests itself before committing changes.
+- **ZenBrain** (arXiv:2604.23878): emotional arousal modulates encoding strength; high-valence experiences receive higher initial weights and slower decay.
+- **ZifaMem** (arXiv:2607.17564): structured memory for AI companions in which affect tags take part in consolidation and retrieval; an additional emotion state machine gave no measurable gain in its tests.
+- **GAAMA** (arXiv:2603.27910): raw conversation turns kept verbatim as episodes beneath a concept-mediated knowledge graph.
+- **REMem** (arXiv:2602.13530, ICLR 2026): a hybrid memory graph of time-aware gists and time-scoped facts.
 - Cognitive architectures (SOAR, ACT-R) and recent work applying their design patterns to LLM agents.
 
-Most 2026 items above are preprints and were not peer-reviewed at the time of writing; exact titles and authors should be checked against the originals before citing.
+References were checked against their original sources on 2026-12-10. Most 2026 items are preprints and had not been peer-reviewed at the time of writing.
