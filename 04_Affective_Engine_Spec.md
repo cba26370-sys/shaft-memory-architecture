@@ -91,9 +91,9 @@ Any affect-to-memory system should satisfy all of these. Each was found necessar
 
 ## 6. What this part does *not* claim
 
-- That the engine produces feelings, experience or consciousness. It produces numbers that make memory and behaviour human-like in shape.
-- That the parameters are correct. They are starting points drawn partly from human averages.
-- That the design is novel in every part. Integrated emotion–motivation–memory architectures have precedents (see below); the specific couplings described here were not found in the author's search, which cannot be exhaustive.
+- This part does not claim that the engine produces feelings, experience or consciousness. The engine only produces numbers that make memory and behaviour human-like in shape.
+- This part does not claim that the parameters are correct. The parameters are only starting points, partly taken from human averages.
+- This part does not claim that every part of the design is new. Architectures that combine emotion, motivation and memory already exist (see Related work). The author did not find the specific connections described here in earlier work, but the author's search was limited and may have missed something.
 
 ## 7. Risks of publication, and why the mechanism is withheld
 
