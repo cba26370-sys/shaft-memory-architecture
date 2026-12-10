@@ -10,6 +10,9 @@ Author: cba26370-sys · First published: 2026-12-10
 1. [Part I — Shaft Memory](01_Shaft_Memory.md): a ledger-backed, frequency-tiered memory architecture for small local LLM companions.
 2. [Part II — The Cage](02_The_Cage.md): per-user sandboxed personalization over a frozen base model; closed vs. open deployments.
 3. [Part III — Embodiment, Affective Rarity and Identity](03_Embodiment_Affect_Identity.md): where feelings live, and what survives an upload.
+4. [Part IV — The Affective Engine](04_Affective_Engine_Spec.md): behavioural specification, safety requirements, strengths and weaknesses. The mechanism itself is withheld by the author.
+
+Rule-level sandbox runs for Parts I–III are in [simulations/](simulations/).
 
 ## Core ideas in one paragraph
 
