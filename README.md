@@ -1,2 +1,20 @@
-# shaft-memory-architecture
-豎井記憶法：帳本、籠子與具身記憶架構（概念設計，2026-12）
+# Shaft Memory Architecture
+
+A conceptual design for memory, per-user personalization and embodied identity in AI companions.
+Author: cba26370-sys · First published: 2026-12-10
+
+**Status:** Conceptual design only. Not implemented. No empirical results are claimed.
+
+## Papers
+
+1. [Part I — Shaft Memory](01_Shaft_Memory.md): a ledger-backed, frequency-tiered memory architecture for small local LLM companions.
+2. [Part II — The Cage](02_The_Cage.md): per-user sandboxed personalization over a frozen base model; closed vs. open deployments.
+3. [Part III — Embodiment, Affective Rarity and Identity](03_Embodiment_Affect_Identity.md): where feelings live, and what survives an upload.
+
+## Core ideas in one paragraph
+
+A frozen base model is shared by everyone. Each user gets a cage, where their memories grow without polluting the base model; hard safety rules live in a separate space that cannot be opened from inside. An append-only ledger is the single source of truth, so a cage can be rebuilt, rolled back and moved. Cloud deployments have no affect and run on one mechanical memory line; identity there means many instances that are all consistently the same. Embodied deployments add affect, desire and uniqueness, anchored by the body; memory weight there is set by the rarity of feeling. On upload, memories travel but feelings are sealed.
+
+## License
+
+No license is granted. All rights reserved by the author.
