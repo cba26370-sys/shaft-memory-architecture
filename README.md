@@ -3,7 +3,7 @@
 A conceptual design for memory, per-user personalization and embodied identity in AI companions.
 Author: cba26370-sys · First published: 2026-12-10
 
-**Status:** Conceptual design only. Not implemented. No empirical results are claimed.
+**Status:** Conceptual design only. Not implemented. Part V reports rule-level sandbox results only; no claims are made about real systems.
 
 ## Papers
 
@@ -11,6 +11,7 @@ Author: cba26370-sys · First published: 2026-12-10
 2. [Part II — The Cage](02_The_Cage.md): per-user sandboxed personalization over a frozen base model; closed vs. open deployments.
 3. [Part III — Embodiment, Affective Rarity and Identity](03_Embodiment_Affect_Identity.md): where feelings live, and what survives an upload.
 4. [Part IV — The Affective Engine](04_Affective_Engine_Spec.md): behavioural specification, safety requirements, strengths and weaknesses. The mechanism itself is withheld by the author.
+5. [Part V — The Ring Architecture](05_Ring_Architecture_Concept_Report.md): how memory, affect, body and trust close into one loop; where 0.1 sits; sandbox validation and independent reproduction. Mechanisms withheld by the author.
 
 Rule-level sandbox runs for Parts I–III are in [simulations/](simulations/).
 
