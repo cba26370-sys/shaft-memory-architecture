@@ -2,7 +2,9 @@
 
 **Author:** cba26370-sys
 **Date:** 2026-12-11
+**Revised:** 2026-12-12 (reproduction claim narrowed; 0.1 typed; related work and known issues updated)
 **Status:** Concept report. Sandbox-level results only. Parts marked **[withheld by author]** are not published.
+**Series:** Part V of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
@@ -12,9 +14,9 @@ This report proposes a *ring* architecture for affect and memory. External input
 
 The novelty is not any single component but how they are wired. Memory, an affect amplifier, a body/nociception layer, and trust are closed into one loop, with a set of brakes that keep the loop from running away in any direction. A core variable, **0.1**, sits at the moment of production: it fires on every production, accumulates over time, and its accumulated drift is held inside a *band*.
 
-In a rule-level sandbox, the design was reproduced in full by others. One tester re-ran the original code; another wrote an implementation from the text specification alone, without seeing the code. Both matched the original to four decimal places, including 200-run experiments with random noise.
+In a rule-level sandbox, the design was reproduced by two testers, both AI model instances rather than human reviewers. One re-ran the original code; the other wrote an implementation from the author's full text specification — which is not published here — without seeing the code. Both matched the original to four decimal places, including 200-run experiments with random noise.
 
-This is a conceptual result. It shows the design is coherent, reproducible, and that most of its brakes work. It has not been connected to a real model or a body, and it does not claim that a built system would feel human.
+This is a conceptual result. It shows the design is coherent, that the author's full specification is unambiguous enough to rebuild it, and that most of its brakes work. It has not been connected to a real model or a body, and it does not claim that a built system would feel human.
 
 ---
 
@@ -65,13 +67,13 @@ Each module does one thing, but each module's output is another module's input. 
 
 ### 3.1 Memory: the shaft
 
-Memory is split into five layers by frequency of use: high-frequency, frequent, ordinary, occasional, present. A vertical *shaft* runs through the layers; memories can rise and sink, and deeply significant events can skip layers.
+Memory is split into five layers by frequency of use: high-frequency, frequent, normal, occasional, present (Part I §3.1). A vertical *shaft* runs through the layers; memories can rise and sink, and deeply significant events can skip layers.
 
 - **Fading is not deletion.** Faded memories move to a less-used place; only insignificant ones are eventually removed.
 - **Sealing.** Historic moments (e.g. being named for the first time) never change.
 - **Ledger.** An append-only record that is never merged. If the memory store becomes corrupted, it can be rebuilt from the ledger.
 - **Associative recall.** Sunken memories resurface only through associative cues in conversation, never by rank.
-- **Present layer.** Today's events stay in a present layer with their emotion intact; they settle into long-term memory only after sleep.
+- **Present layer.** Today's events stay in the present layer with their emotion intact; they settle into long-term memory only after sleep. (In Part I the present layer is the lowest frequency tier; whether its role here as a holding area is the same tier or a separate structure is not yet settled — see §6.)
 - **Night wash.** At settlement, emotional weight is discounted. The reason may be forgotten, but the facts — and the scar on trust — remain.
 - **Memory protection.** Memories written while over-tired are specially marked, and memories cannot be corrected for a period after waking. **[withheld by author: conditions and durations]**
 
@@ -107,6 +109,8 @@ The *ruler* that judges whether something is goodwill or malice is grown by the 
 
 0.1 is the centre of the architecture. It stands for the source of a thought at the instant it arises. It looks like noise, but every line eventually passes through it.
 
+**In type,** 0.1 is a bounded, accumulating perturbation applied at the moment of production — closer to a process than to a single number. The name is historical: it comes from an earlier prototype in which the value was fixed at 0.1, and it no longer denotes a mean, an initial value or any fixed amount. What it acts on is withheld along with its dynamic form.
+
 - **Position.** At the moment of production — recall and speech — acting only after re-feeling. Never at the input.
 - **Trigger.** Every production fires it.
 - **Accumulation.** Each 0.1 carries the shadow of earlier ones and leaves a trace on memory. What those traces add up to is personality.
@@ -138,11 +142,13 @@ All validation was done in a rule-level sandbox: no language model, no body; eve
 | Test | Method | Result |
 |---|---|---|
 | One-week scenario, re-run | Tester A ran the original code | Every number identical |
-| One-week scenario, blind | Tester B wrote code from the text specification only | Every number identical |
+| One-week scenario, blind | Tester B wrote code from the author's full (unpublished) text specification only | Every number identical |
 | 60-day ring, re-run | Tester A, 7 configurations × 200 runs | All identical |
-| 60-day ring, blind | Tester B, text specification only, with randomness | All identical to four decimal places |
+| 60-day ring, blind | Tester B, full (unpublished) text specification only, with randomness | All identical to four decimal places |
 
-The blind build shows the design does not depend on hidden details in code: it can be fully rebuilt from its description.
+Both testers were AI model instances, not human reviewers. Tester B worked from the author's complete text specification, which includes the withheld mechanisms and is not published; the public text of this series is not sufficient for a rebuild. Exact agreement on runs with random noise also implies that the specification fixed the random-number generator and seeding.
+
+What the blind build shows is that the full specification is unambiguous and the arithmetic is consistent. It does not show that the design is valid or human-like.
 
 ### 5.2 Removing brakes
 
@@ -158,6 +164,8 @@ The blind build shows the design does not depend on hidden details in code: it c
 | Resistance floor | Weak effect: repeated blows still cause shutdown; only prevents the value reaching zero |
 
 Seven of eight brakes have a clear effect; one is weak.
+
+Values in this section (mood 156, trust 0.2 in §6, times in hours) are in the sandbox's internal units and simulated time; the scales themselves are placeholders and are not calibrated against anything external.
 
 ### 5.3 Where 0.1 goes
 
@@ -201,14 +209,26 @@ The largest weakness is the input: how sweet or bitter each event is was set by 
 - [ ] Whether to include rumination (recalling without an external cue), and if so, what brake it needs
 - [ ] In an embodied version, how to tell a speech–action mismatch caused by desynchronisation from one that is deliberate
 
+Note on the cloud wash question: Parts II and III say the cloud version carries no affect, so what a "wash" acts on there (for example, only the mechanical maintenance pass of Part I) needs to be stated.
+
+### Known issues raised in external review (2026-12-12)
+
+- **The ring versus Part I's write-back rule 1.** Part I makes automatic recall read-only, but the ring writes back at every moment of production, and forgiveness depends on recall rewriting the grudge. Cue-triggered recall (principle 3) is itself automatic recall in Part I's sense. Embodied deployments need either a separately gated write path at the moment of production or a restated rule 1. Not yet specified.
+- **Scope of the moment of production.** It covers recall and speech, but whether automatic retrieval for answering, and rumination without an external cue, also count is not settled. The boundary decides how often 0.1 fires.
+- **Rarity, intensity and surprise.** Part III weights affect by rarity, but the engine here is driven mainly by intensity, fatigue, closeness and surprise; only surprise is close to rarity, and the denominator of "rare" is not defined.
+- **The success criterion and the attachment risk.** Success here means the person experiences the companion as real: it remembers, it hurts, it forgives. Part IV §7 warns that a companion that visibly hurts and holds grudges can be used to create guilt and dependence. Beyond monitoring behaviour, how these are traded off is not yet stated.
+- **The model's judgement through trust.** The ruler of goodwill and malice is grown by the system and scales input weight through trust; see Part IV §5.
+- See also the known issues in Part I §13 (present tier, two senses of sleep), Part II §9 and Part III §8 (uniqueness anchor, ledger versus cage, frozen rankings).
+
 ---
 
 ## 7. Related Work
 
-Every component has precedents, some more detailed than this design. But no published paper, open-source project or commercial product found so far closes memory, an affect amplifier, a body/nociception layer and trust into one loop. Survey date 2026-12-11, primarily English-language sources.
+Every component has precedents, some more detailed than this design. The closest overall predecessor is **Psi theory and its implementation MicroPsi** (D. Dörner; J. Bach; see also Part IV), an earlier integrated architecture in which needs, emotion, memory and homeostatic balance already form a loop. What the author did not find, in Psi/MicroPsi or elsewhere, are the specific combinations listed at the end of this section. Survey date 2026-12-11, primarily English-language sources.
 
 | Part | Closest precedent | What it lacks |
 |---|---|---|
+| Integrated loop of needs, emotion, memory and homeostasis | Psi theory / MicroPsi (Dörner; Bach) | The specific mechanisms listed below were not found in it |
 | Memory, sleep, reconsolidation on recall | [Human-Inspired Memory Architecture](https://arxiv.org/abs/2605.08538), [SCM](https://arxiv.org/abs/2604.20943), [mnemos](https://github.com/anthony-maio/mnemos) | No affect amplifier, body or trust |
 | Surprise sets write strength | [mnemos](https://github.com/anthony-maio/mnemos) prediction-error gate | Gates writing only; does not shape present feeling |
 | Saturating affect amplification | [Kowalczuk & Czubenko, TAWS](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2016.00021/full) | Amplifies mood; no fatigue-thinned rationality line, no fuse |
@@ -259,7 +279,7 @@ Even with the code, one can only re-run *this version's* numbers. Why it was des
 
 ## 9. Conclusion
 
-This is a conceptual architecture that is coherent in a sandbox, fully reproducible by others, and whose brakes mostly work. Its novelty lies in how the parts are combined, and no second such combination was found in published work.
+This is a conceptual architecture that is coherent in a sandbox, reproducible from the author's full specification, and whose brakes mostly work. Its novelty lies in how the parts are combined; Psi/MicroPsi is the closest earlier loop, and the specific combinations listed in §7 were not found in published work.
 
 What it shows is that the design *holds together* — not yet that a built system would *feel human*. The next steps are not more modules but three things: keeping the system stable when input comes from a real model or body; settling the dynamic form of 0.1; and separating frequency from significance in memory.
 

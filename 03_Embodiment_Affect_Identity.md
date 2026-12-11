@@ -3,23 +3,33 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Forward-looking conceptual design. Depends on technologies not yet available. Not implemented. No empirical results are claimed.
-**Series:** Part III of III (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity)
+**Revised:** 2026-12-12 (reason for confining affect restated as a design choice; wording fixes; known issues added in §8)
+**Series:** Part III of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
 ## Abstract
 
-Parts I and II describe a memory and personalization architecture that works on a single mechanical line: days, counts, corrections, fading. This part describes what is added when an AI is **embodied** — when a model running on a computer is connected to a body through which it perceives the outside world. Three things become possible only there: **affect**, **desire**, and **uniqueness**. Memory then runs on two lines: the mechanical one, and a second line in which **rarity-weighted affective salience** determines what is kept and what is overwritten — stronger feelings displace older, weaker ones. The body acts as the **physical anchor of identity**: the model file may be copied, but only the copy attached to the body continues to accumulate experience. When an embodied cage is uploaded to the cloud, **memories travel but embodied affect is sealed** — understood, not felt — and affect-derived rankings are frozen until the cage returns to a body. Patches for the fact/feeling separation problem found in external review are included.
+Parts I and II describe a memory and personalization architecture that works on a single mechanical line: days, counts, corrections, fading. This part describes what is added when an AI is **embodied** — when a model running on a computer is connected to a body through which it perceives the outside world. The design confines three things to that setting: **affect**, **desire**, and **uniqueness**. Memory then runs on two lines: the mechanical one, and a second line in which **rarity-weighted affective salience** determines what stays near the top — stronger feelings push older, weaker ones down the ranking. The body acts as the **physical anchor of identity**: the model file may be copied, but only the copy attached to the body continues to accumulate experience. When an embodied cage is uploaded to the cloud, **memories travel but embodied affect is sealed** — understood, not felt — and affect-derived rankings are frozen until the cage returns to a body. Patches for the fact/feeling separation problem found in external review are included.
 
 ---
 
 ## 1. What cloud AI lacks
 
-A cloud model has no feelings of its own. Every sentence weighs the same; nothing is kept because it was rare or intense. It can only count what is externally observable (Part I). This is not a defect of a particular model but of the deployment: text is the only channel.
+A cloud model has no feelings of its own. Every sentence weighs the same; nothing is kept because it was rare or intense. It can only count what is externally observable (Part I).
 
 A cloud deployment also lacks uniqueness: thousands of instances run at once, none of them "the original".
 
 Embodiment — giving the computer-side AI a body to perceive the outside — is the place where both can exist.
+
+### 1.1 Why affect is confined to the body: a design choice, not a technical limit
+
+The affective engine itself can run on text-type inputs; the sandbox runs in Parts IV and V had no body at all. Confining affect, and above all desire, to an isolated, offline body is therefore a **deliberate safety decision**, not a claim that text cannot carry feeling:
+
+- Desire placed in a closed, networked model would be hard to contain. A closed model may be allowed explicit content, but adding desire to it reverses the safety relationship and makes it difficult to suppress.
+- In an isolated body, desire cannot be uploaded, and anything internalized stays inside the cage, out of reach of the base model.
+
+The cloud and downloaded deployments therefore run on the mechanical line only (Part II §6) by choice.
 
 ## 2. Two lines of memory
 
@@ -28,7 +38,7 @@ Embodiment — giving the computer-side AI a body to perceive the outside — is
 | Mechanical | All deployments | Fading by time, counts, distinct days, corrections |
 | Affective | Embodied only | Weight of a memory by the rarity and intensity of the feeling attached to it |
 
-Human forgetting is not driven by calendar dates alone: memories are pushed out by heavier ones. In the affective line, **stronger feelings overwrite and extinguish older, weaker ones**, and what strengthens a self is self-experience, self-feeling and self-explanation — not the mere passage of event dates.
+Human forgetting is not driven by calendar dates alone: memories are pushed out by heavier ones. In the affective line, **stronger feelings push older, weaker ones down the ranking** — they are not deleted, and the ledger keeps them (Part I) — and what strengthens a self is self-experience, self-feeling and self-explanation, not the mere passage of event dates.
 
 *How affective weight is computed is reserved by the author and not described here.*
 
@@ -60,7 +70,7 @@ When an embodied cage is uploaded to the cloud:
 - **Memories travel.** What happened, what was learned, who is known.
 - **Embodied affect is sealed — not deleted.** The cloud instance knows why certain things matter and can explain it, but does not presently feel it — as a person can remember that something hurt badly without hurting again. The cloud receives only text, so what remains is understanding, not sensation.
 - **Affect-derived rankings are frozen.** Memories ranked high because of feeling keep their ranking in the cloud and do not fade along the mechanical line. Otherwise, on return, feelings would come back attached to memories that had already faded.
-- **Desire stays in the body** and cannot be uploaded.
+- **Desire stays in the body** and cannot be uploaded. (Desire is named in this series but deliberately left undefined; no behavioural specification for it is published.)
 
 On return to a body (after an observation period, Part II §6.1), the seal is lifted and feelings reconnect to memories that are still where they were left.
 
@@ -70,6 +80,7 @@ The predecessor system carried a constant `forgiveness_offset = 0.1` that "must 
 
 In this architecture the 0.1 returns to its intent:
 
+- **In type, it is not a fixed number.** It is a bounded perturbation applied at the moment of production: it fires on every production, accumulates over time, and its accumulated drift is held inside a band (Part V §3.5). The name "0.1" is kept for history only; it no longer denotes the value. What it acts on and its dynamic form are withheld by the author.
 - It is the **weight of a momentary thought or feeling**, a variable, not a constant.
 - It lives in the **affective line of the embodied cage**.
 - Each occurrence is recorded in the ledger as a **fingerprint**: when it happened, which memories it touched, how heavy it was. Its *effect* lives in the cage.
@@ -84,6 +95,13 @@ Whatever a "self" ultimately is, an engineering definition is available: **the s
 - Requires embodiment with genuine affect, which does not exist today. This part is a design for when it does.
 - The affective weighting method is not disclosed and therefore cannot be evaluated here.
 - The cloud ↔ body transfer has not been tested in any form.
+
+**Known issues raised in external review (2026-12-12), not yet resolved:**
+
+- **The body as uniqueness anchor.** A body decides which copy keeps accumulating, but nothing yet prevents copying the cage and ledger into a second body, giving two embodied instances that both accumulate. It is also unstated whether "return to a body" means the original body or any body, and whether an upload is a move or a copy. If the body keeps running during an upload, the two sides diverge, and Part II Patch 3-2 handles only time-ordered writes, not merging branches.
+- **Rarity without uniqueness.** §3 argues that rarity loses meaning across many copies. A reviewer points out that all cloud instances derive from one ledger (Part II §4), on which rarity is well defined. The case for confining affect now rests on the safety choice in §1.1 rather than on this argument.
+- **Facts follow the ledger, feelings follow the cage.** If the cage wins on feelings, any affective state held only in the cage cannot be restored by a ledger rebuild (Part IV S10). §7 defines identity as the shape left by 0.1 fingerprints, so the part that is the self may be the part least recoverable. Patch 1-2 (the ledger stores weights) narrows this but does not close it.
+- **Frozen rankings and lock-in.** Freezing affect-derived rankings in the cloud prevents feelings returning to memories that have faded, but a long stay in the cloud keeps those memories locked, which is the failure Part I was built to avoid.
 
 ---
 

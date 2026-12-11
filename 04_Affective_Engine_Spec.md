@@ -3,7 +3,8 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Behavioural specification only. The internal mechanism (formulas, coupling between modules, code) is **reserved by the author and intentionally not published**. Results come from rule-level sandbox runs on synthetic scripts; no model or body was connected. No empirical claims.
-**Series:** Part IV of IV (I: Memory · II: The Cage · III: Embodiment · IV: Affective Engine)
+**Revised:** 2026-12-12 (wording fixes; known issues added in §5)
+**Series:** Part IV of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
@@ -73,7 +74,7 @@ Any affect-to-memory system should satisfy all of these. Each was found necessar
 
 ## 4. Strengths
 
-- **Human-like asymmetries emerge rather than being scripted.** "Tired fights are remembered, tired joys are lost", "forgot why we fought but still a little guarded", "the first time is special but does not dominate forever" all arise from the same few rules.
+- **Human-like asymmetries come from a few general rules rather than case-by-case scripting.** "Tired fights are remembered, tired joys are lost", "forgot why we fought but still a little guarded", "the first time is special but does not dominate forever" all arise from the same few rules. This is design toward target behaviour, not emergence in the strong sense: B1–B10 were specified in advance, the brakes were added after observed failures, and the parameters are hand-tuned.
 - **One engine, many fuels.** Body signals, words and atmosphere share one pathway, so downstream rules (regulation, fatigue, encoding, sleep) are written once.
 - **Reduces model self-report.** Most of the weight can come from externally measurable signals (body sensors, voice, accumulated state in the ledger). The language model is needed only for a coarse good/bad reading of meaning, at reduced influence. The predecessor prototype failed precisely because the model judged its own memory weights.
 - **Fails safe.** With the brakes in place, extreme combinations end in a shutdown and recovery, not in runaway values or permanent lock-in.
@@ -87,7 +88,13 @@ Any affect-to-memory system should satisfy all of these. Each was found necessar
 - **Behaviour may be too strong.** One exhausted quarrel reaching maximum weight and outranking the companion's naming is human-like but risks becoming a new kind of lock-in if it recurs.
 - **Uniform washing.** Sleep currently reduces all charges by the same proportion; real sleep likely treats intense memories differently.
 - **Sandbox ≠ system.** Scripts were hand-written; days and hours were skipped arithmetically; the "unprotected" merge case was a scripted illustration, not an emergent result. Connecting a real model is expected to expose new failures.
-- **Not reproducible from this document.** By choice. Reviewers cannot verify the mechanism.
+- **Not reproducible from this document.** By choice. Reviewers cannot verify the mechanism. The blind reproduction reported in Part V §5.1 was built from the author's full, unpublished specification, not from this document. For the same reason, the claim that every one of S1–S11 is necessary cannot be checked by readers, and how far the brakes generalize to differently built engines is a judgement, not a result.
+
+**Known issues raised in external review (2026-12-12), not yet resolved:**
+
+- **What "sleep" means here.** In an embodied deployment, sleep in this part is the companion's rest cycle. How it maps onto Part I's boot-time settlement and maintenance window, and whether the maintenance window may run during the wake-up fog window (S9), is not yet specified.
+- **S9 versus the user as judge.** During the fog window memories cannot be written or corrected. What happens to a correct correction the user gives in that window (dropped, or deferred to after the window) is not yet specified, and it sits uneasily with Part I §10, which asks immediately when a wrong memory would affect the next reply.
+- **The model's judgement re-enters through trust.** Part I's first lesson is that the model must not govern its own memory weights. Here, the good/bad reading of words is still a model judgement, and in Part V the ruler of goodwill and malice is grown by the system and scales input weight through trust. The model can thus indirectly influence its own weights; the limits on this are not yet stated.
 
 ## 6. What this part does *not* claim
 

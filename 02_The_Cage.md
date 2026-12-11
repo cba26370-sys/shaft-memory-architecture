@@ -3,7 +3,8 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Conceptual architecture. Not implemented. No empirical results are claimed.
-**Series:** Part II of III (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity)
+**Revised:** 2026-12-12 (two locks and observation period stated; known issues added in §9)
+**Series:** Part II of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
@@ -21,7 +22,17 @@ The Cage is an architecture for giving every user a personal, growing AI without
 | Cage | One per user. Memories, links, internalized personalization. Free inside; isolated outside. | Only through the user's ledger |
 | Guardrail space | A small set of hard rules (e.g. child safety, weapons, non-consensual sexual imagery of real people). Violations and extraction attempts are adjudicated by the provider. | Nobody from inside a cage |
 
-The cage's **position** is fixed (it always sits between the base model and the user). Its **size and shape** are flexible and are adjusted when the base model changes version ("cage dynamics").
+The cage's **position** is fixed (it always sits between the base model and the user). Its **size and shape** are flexible and are adjusted when the base model changes version ("cage dynamics"). How size and shape are defined and measured is not yet specified.
+
+### 1.1 Two locks
+
+Each cage has two keys: **one held by the provider, one by the user.**
+
+- The user can delete their own cage.
+- What is internalized inside a cage is the user's own matter and not the provider's business.
+- In case of a serious violation, the provider may revoke the user's key and, where the law requires it, hand the relevant records to courts or police.
+
+The guardrail space is separate from both keys: neither the user nor anything inside the cage can open it.
 
 ## 2. Pollution vs. reflow
 
@@ -79,7 +90,7 @@ In practice, however, a downloaded model is just a file and can be copied withou
 
 ### 6.1 Migration rules
 - **Embodied → cloud:** memories travel; embodied affect is **sealed** (not deleted); desire stays in the body and cannot be uploaded (Part III).
-- **Cloud → embodied:** a returning cage passes an **observation period** before full re-integration.
+- **Cloud → embodied:** a returning cage passes an **observation period** before full re-integration. Its length and pass criteria are not yet specified.
 
 ## 7. Patch for Hole 3 (from external review)
 
@@ -96,6 +107,7 @@ Storage and locking are cheap; per-user adapters served at scale already exist a
 
 - **The core experiment is undone:** can the ledger alone rebuild *the same* cage? "Same" must be defined in advance — bit-identical state, behavioural equivalence within tolerance, or subjective recognition. Only the first two are testable; the third belongs to philosophy.
 - Guardrail adjudication, verification flows and legal operation are left to providers.
+- **Known issue (external review, 2026-12-12): ledger as the single source of truth versus "feelings follow the cage".** §3 makes the ledger authoritative for every deployment, while the embodied conflict rule (§6, Part III §4) lets the cage win on feelings. Any affective state that lives only in the cage cannot be restored by a ledger rebuild. See Part III §8.
 
 ---
 

@@ -3,7 +3,8 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Conceptual design. Rule-level simulation only (December 2026). Not implemented on a live model. No empirical results are claimed.
-**Series:** Part I of III (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity)
+**Revised:** 2026-12-12 (wording fixes; known issues from an external review added in §13)
+**Series:** Part I of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
@@ -37,7 +38,9 @@ Two lessons were drawn:
 ### 3.1 Tiers
 Memories live in five tiers ordered by frequency of use:
 
-**high-frequency → frequent → normal → occasional → momentary**
+**high-frequency → frequent → normal → occasional → present**
+
+(The lowest tier was called "momentary" in earlier drafts; "present" is used throughout the series.)
 
 Unlike the predecessor, the tiers are not independent boxes but one continuous "shaft": a memory moves up (promotion = remembered more deeply) or down (demotion = fading) along it.
 
@@ -173,6 +176,12 @@ Research on autobiographical memory suggests power-law retention (fast early los
 - The pass criterion is not "never wrong" but: **errors do not spread, and they are visible and correctable.**
 - Important-but-unflagged memories are handled only by candidate signals (user returning to a topic on later days, long discussion, explicit emotion words) that are marked as candidates for user confirmation.
 - The core experiment — rebuilding an identical memory state from the ledger alone — has not been performed.
+
+**Known issues raised in external review (2026-12-12), not yet resolved:**
+
+- **Write-back rule 1 versus the ring (Part V).** Rule 1 makes automatic recall read-only. The embodied ring of Part V writes back to memory at every moment of production, and forgiveness there depends on recall re-feeling a conflict more lightly and rewriting the grudge. Either embodied deployments need a separately gated write path at the moment of production, or rule 1 must be restated for them. This is not yet specified.
+- **The present tier has two roles.** Here the tiers are ordered by frequency of use. Part V also uses the present tier as a holding area for the day's events until settlement after sleep. Whether this is one tier with two roles or two separate structures is not yet settled.
+- **"Sleep" has two senses.** In this part, sleep is a program behaviour (boot-time settlement plus a maintenance window). In Parts IV–V it is also the companion's rest cycle (fatigue, night wash, wake-up fog). How the two map onto each other in an embodied deployment is not yet specified.
 
 ---
 
