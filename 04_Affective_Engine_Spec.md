@@ -3,7 +3,7 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Behavioural specification only. The internal mechanism (formulas, coupling between modules, code) is **reserved by the author and intentionally not published**. Results come from rule-level sandbox runs on synthetic scripts; no model or body was connected. No empirical claims.
-**Revised:** 2026-12-12 (wording fixes; known issues added in §5)
+**Revised:** 2026-12-12 (wording fixes; units stated; known issues in §5)
 **Series:** Part IV of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
@@ -37,6 +37,8 @@ Context that modulates every input:
 
 ## 2. Required behaviours (observed in the sandbox)
 
+Times and percentages below (for example "~2 hours", "~40%", "20 / 40 minutes") are in simulated time and the sandbox's internal units; the scales are placeholders, not calibrated against anything external.
+
 | # | Behaviour | Sandbox observation |
 |---|---|---|
 | B1 | **Bounded.** No input can drive the reaction to infinity. | Same harsh sentence: rested → mild; tired → several times stronger, but capped. |
@@ -54,13 +56,13 @@ Context that modulates every input:
 
 ## 3. Safety requirements (the brakes)
 
-Any affect-to-memory system should satisfy all of these. Each was found necessary because its absence produced a failure in the sandbox or in the earlier prototype.
+The author recommends all of these for any affect-to-memory system. Each was added after a failure observed without it, in the sandbox or in the earlier prototype; for S8 and S9 the failure is a scripted demonstration rather than an emergent result. Whether every one is necessary for engines built differently cannot be checked from this document (§5).
 
 | # | Requirement | Failure observed without it |
 |---|---|---|
 | S1 | **Hard floor on regulation.** The "rationality line" may thin with fatigue but never reach zero. | Reaction diverges without limit; with the opposite wiring, complete numbness. |
 | S2 | **Negative feedback on every amplifying path.** Mood, pain and resistance must each have a path back to baseline. | "HIGH and can't come down": mood rose linearly and stayed at maximum. |
-| S3 | **Floor on body resistance.** | Resistance fell to zero; every later touch hurt double; spiral. |
+| S3 | **Floor on body resistance.** | Resistance fell to zero; every later touch hurt double; spiral. (Part V §5.2 reports only a weak effect for this brake in its integrated run; the difference between the two results is not yet explained.) |
 | S4 | **Habituation applies to positive affect too.** | Repeated good events amplified without limit. |
 | S5 | **Encoding efficiency between feeling and memory.** Momentary intensity must not be written to memory directly. | A euphoric, exhausted moment was stored as the deepest memory of the run. |
 | S6 | **A fuse.** Above a combined limit, shut down and cut inputs instead of escalating. | Combined load kept rising past the scale. |
@@ -76,7 +78,7 @@ Any affect-to-memory system should satisfy all of these. Each was found necessar
 
 - **Human-like asymmetries come from a few general rules rather than case-by-case scripting.** "Tired fights are remembered, tired joys are lost", "forgot why we fought but still a little guarded", "the first time is special but does not dominate forever" all arise from the same few rules. This is design toward target behaviour, not emergence in the strong sense: B1–B10 were specified in advance, the brakes were added after observed failures, and the parameters are hand-tuned.
 - **One engine, many fuels.** Body signals, words and atmosphere share one pathway, so downstream rules (regulation, fatigue, encoding, sleep) are written once.
-- **Reduces model self-report.** Most of the weight can come from externally measurable signals (body sensors, voice, accumulated state in the ledger). The language model is needed only for a coarse good/bad reading of meaning, at reduced influence. The predecessor prototype failed precisely because the model judged its own memory weights.
+- **Reduces model self-report.** Most of the weight can come from externally measurable signals (body sensors, voice, accumulated state in the ledger). The language model is needed only for a coarse good/bad reading of meaning, at reduced influence. The predecessor prototype failed precisely because the model judged its own memory weights. (The model's judgement can still re-enter through trust; see §5.)
 - **Fails safe.** With the brakes in place, extreme combinations end in a shutdown and recovery, not in runaway values or permanent lock-in.
 - **Rebuildable.** Because every weight goes through the ledger, the affective history can be replayed; a rebuild reproduces the same weights (not the same experience — Part III).
 

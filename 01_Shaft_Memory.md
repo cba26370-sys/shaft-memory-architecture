@@ -3,7 +3,7 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Conceptual design. Rule-level simulation only (December 2026). Not implemented on a live model. No empirical results are claimed.
-**Revised:** 2026-12-12 (wording fixes; known issues from an external review added in §13)
+**Revised:** 2026-12-12 (wording fixes; write-back rule 6 added; known issues from an external review in §13)
 **Series:** Part I of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
@@ -40,7 +40,7 @@ Memories live in five tiers ordered by frequency of use:
 
 **high-frequency → frequent → normal → occasional → present**
 
-(The lowest tier was called "momentary" in earlier drafts; "present" is used throughout the series.)
+("Present" translates the author's term 當下; earlier drafts said "momentary". The word is a label for the lowest tier, not a decision about its second role — see §13.)
 
 Unlike the predecessor, the tiers are not independent boxes but one continuous "shaft": a memory moves up (promotion = remembered more deeply) or down (demotion = fading) along it.
 
@@ -77,6 +77,7 @@ The ledger is an append-only event log. Nothing in it is ever edited; correction
 3. **Every write records before, after, reason, and trigger** (which conversation, which sentence). A change with no reason is not written; it is marked pending.
 4. **Fixed facts are separate.** Confirmation applies only to that single fact; related memories go through their own correction flow.
 5. **Nothing changes the derived views except through the ledger** (Patch 1-1, §11).
+6. **Embodied writes at the moment of production go through the same gate.** In embodied deployments (Part V), recall may re-weight a memory at the moment of production — this is how forgiveness works there. Such a change is written as a ledger entry with before, after, reason and trigger, like any other change. Rule 1 still holds outside this gate: automatic recall cannot modify memory directly.
 
 This preserves reconsolidation ("recall rewrites memory") while preventing silent drift: recall can rewrite, but only through the same gate.
 
@@ -179,7 +180,7 @@ Research on autobiographical memory suggests power-law retention (fast early los
 
 **Known issues raised in external review (2026-12-12), not yet resolved:**
 
-- **Write-back rule 1 versus the ring (Part V).** Rule 1 makes automatic recall read-only. The embodied ring of Part V writes back to memory at every moment of production, and forgiveness there depends on recall re-feeling a conflict more lightly and rewriting the grudge. Either embodied deployments need a separately gated write path at the moment of production, or rule 1 must be restated for them. This is not yet specified.
+- **Resolved: write-back rule 1 versus the ring (Part V).** The ring writes back at every moment of production, which conflicted with rule 1. Rule 6 now routes those writes through the ledger gate ("recall can rewrite, but only through the same gate").
 - **The present tier has two roles.** Here the tiers are ordered by frequency of use. Part V also uses the present tier as a holding area for the day's events until settlement after sleep. Whether this is one tier with two roles or two separate structures is not yet settled.
 - **"Sleep" has two senses.** In this part, sleep is a program behaviour (boot-time settlement plus a maintenance window). In Parts IV–V it is also the companion's rest cycle (fatigue, night wash, wake-up fog). How the two map onto each other in an embodied deployment is not yet specified.
 

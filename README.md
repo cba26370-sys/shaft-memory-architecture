@@ -15,11 +15,11 @@ Author: cba26370-sys · First published: 2026-12-10
 
 Rule-level sandbox runs for Parts I–III are in [simulations/](simulations/).
 
-**Revision 2026-12-12:** wording fixes across all parts, and known issues raised in an external review added to the limitations section of each part. None of the withheld mechanisms were added.
+**Revision 2026-12-12 (two review rounds):** wording fixes across all parts; design decisions stated where the earlier text left them implicit (the ledger is authoritative everywhere; recall rewrites go through the ledger gate; transfers are moves; the two locks apply to the cloud only); remaining known issues listed in the limitations section of each part. None of the withheld mechanisms were added.
 
 ## Core ideas in one paragraph
 
-A frozen base model is shared by everyone. Each user gets a cage, where their memories grow without polluting the base model; hard safety rules live in a separate space that cannot be opened from inside. An append-only ledger is the single source of truth, so a cage can be rebuilt, rolled back and moved. Cloud deployments have no affect and run on one mechanical memory line; identity there means many instances that are all consistently the same. Embodied deployments add affect, desire and uniqueness, anchored by the body — confined there by deliberate safety choice; memory weight there is set by the rarity of feeling. On upload, memories travel but feelings are sealed.
+A frozen base model is shared by everyone. Each user gets a cage, where their memories grow without polluting the base model; hard safety rules live in a separate space that cannot be opened from inside. An append-only ledger is the single source of truth, so a cage can be rebuilt, rolled back and moved. Cloud deployments have no affect and run on one mechanical memory line; identity there means many instances that are all consistently the same. Embodied deployments add affect, desire and uniqueness — confined there by deliberate safety choice. The body is a vehicle; identity is the continuing trace in one ledger, transfers are moves rather than copies, and a forced copy diverges because the 0.1 accumulates. Memory weight there is set by the rarity of feeling, counted per ledger. On upload, memories travel but feelings are sealed.
 
 ## License
 

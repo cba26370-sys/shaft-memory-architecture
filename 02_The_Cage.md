@@ -3,7 +3,7 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Conceptual architecture. Not implemented. No empirical results are claimed.
-**Revised:** 2026-12-12 (two locks and observation period stated; known issues added in §9)
+**Revised:** 2026-12-12 (two locks scoped to the cloud; ledger made authoritative in every deployment; uniqueness by move; known issues in §9)
 **Series:** Part II of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
@@ -26,11 +26,13 @@ The cage's **position** is fixed (it always sits between the base model and the 
 
 ### 1.1 Two locks
 
-Each cage has two keys: **one held by the provider, one by the user.**
+A cage held in the cloud has two keys: **one held by the provider, one by the user.**
 
-- The user can delete their own cage.
-- What is internalized inside a cage is the user's own matter and not the provider's business.
-- In case of a serious violation, the provider may revoke the user's key and, where the law requires it, hand the relevant records to courts or police.
+- The user can delete their own cage. Because the cage is a view derived from the ledger, deleting it means deleting the cage together with its ledger — removing the whole record, not editing entries in it. Legal retention duties are left to providers.
+- What is internalized inside a cage is the user's own matter. The provider does not inspect cage contents in normal operation.
+- In case of a serious violation, the provider may revoke the user's key and, where the law requires it, hand the relevant records to courts or police. Revoking a key is itself recorded in the ledger.
+
+**Scope.** The two locks apply to cages held in the cloud. An embodied deployment is offline and isolated (Part III), so the provider's key does not reach it; there the cage is in the user's custody alone. When an embodied cage is uploaded, it re-enters the provider's key and first passes the observation period (§6.1).
 
 The guardrail space is separate from both keys: neither the user nor anything inside the cage can open it.
 
@@ -76,19 +78,20 @@ To avoid re-reading the ledger on every turn (the "elderly person checking their
 
 For open models running locally, the base model is frozen and may only be *moved*, never duplicated into simultaneous operation: **only one instance runs at a time.** Uniqueness is held directly.
 
-In practice, however, a downloaded model is just a file and can be copied without limit; "only one runs" cannot be enforced by rule alone. Part III argues that real uniqueness requires a **physical anchor (a body)**. A downloaded model without a body therefore uses the cloud rule set: one mechanical line, ledger always wins.
+In practice, however, a downloaded model is just a file and can be copied without limit; "only one runs" cannot be enforced by rule alone. Part III holds uniqueness in two layers: transfers between cloud and body are **moves, not copies**, and a forced copy **diverges** from the moment it starts running, because the 0.1 accumulates (Part III §3). A downloaded model without a body uses the cloud rule set: one mechanical line.
 
 ## 6. Three deployment classes
 
 | | Embodied | Cloud (closed) | Downloaded (local, no body) |
 |---|---|---|---|
 | Affect | Yes (two lines) | No (one line) | No (one line) |
-| Identity | Uniqueness, anchored by the body | Multiplicity with consistency | Same as cloud |
-| Conflict rule | Facts follow ledger, feelings follow cage | Ledger always wins | Ledger always wins |
+| Identity | Uniqueness: one running instance per ledger; transfers are moves | Multiplicity with consistency | Same as cloud |
+| Conflict rule | Ledger always wins (affect weights are ledger entries) | Ledger always wins | Ledger always wins |
 
 **Contents are separated; formats are shared.** All three use the same ledger format, write-back rules, cage structure, internalization gates and guardrail space — like sockets of one standard: anything plugs in, but each socket decides how much power it delivers.
 
 ### 6.1 Migration rules
+- **Transfers are moves, not copies.** A cage is unplugged from one side before it is installed on the other; it never runs in two places at once.
 - **Embodied → cloud:** memories travel; embodied affect is **sealed** (not deleted); desire stays in the body and cannot be uploaded (Part III).
 - **Cloud → embodied:** a returning cage passes an **observation period** before full re-integration. Its length and pass criteria are not yet specified.
 
@@ -107,7 +110,7 @@ Storage and locking are cheap; per-user adapters served at scale already exist a
 
 - **The core experiment is undone:** can the ledger alone rebuild *the same* cage? "Same" must be defined in advance — bit-identical state, behavioural equivalence within tolerance, or subjective recognition. Only the first two are testable; the third belongs to philosophy.
 - Guardrail adjudication, verification flows and legal operation are left to providers.
-- **Known issue (external review, 2026-12-12): ledger as the single source of truth versus "feelings follow the cage".** §3 makes the ledger authoritative for every deployment, while the embodied conflict rule (§6, Part III §4) lets the cage win on feelings. Any affective state that lives only in the cage cannot be restored by a ledger rebuild. See Part III §8.
+- **Resolved after external review (2026-12-12): the ledger is authoritative in every deployment.** An earlier draft let the cage win on feelings in embodied deployments. That rule is withdrawn. The cage is only a derived view (a note stuck on top of the ledger); removing it loses nothing, and every base-model update rebuilds it anyway. Affect weights, and the fact that they are sealed, are ledger entries (Part I Patch 1-1 and 1-2).
 
 ---
 
