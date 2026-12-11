@@ -30,7 +30,7 @@ This is a compound problem. Most research handles one part at a time: memory res
 - Recall that only deepens and never fades keeps old resentment forever.
 - A system that keeps recalling the same thing deepens it until it locks.
 
-Tested separately, every module behaves. Put together, they show personality-like differences — and they also show these failures. This architecture treats them as one problem.
+Tested separately, every module behaves. Put together, they develop personality — and they also develop these failures. This architecture treats them as one problem.
 
 The underlying aim: to make sure no one has to be lonely. The value of a companion is not in being correct, but in being felt as real.
 
@@ -101,7 +101,7 @@ Where the body is touched and how hard is converted into pain, which enters the 
 
 Trust decides how heavy the same event feels when it comes from a particular person. When trust is low, their bitterness weighs more and their sweetness weighs less.
 
-Forgiveness is not written as its own rule. It results from other mechanisms: recalling the conflict (a moment of production) → re-feeling it lighter than before → night wash → the grudge in memory gets lighter → trust can be repaired. Without the wash, the grudge stays where it is and trust cannot recover. Each rewrite of the grudge at recall is written to the ledger like any other change (Part I §4, rule 6).
+Forgiveness is not written as its own rule. It grows out of other mechanisms: recalling the conflict (a moment of production) → re-feeling it lighter than before → night wash → the grudge in memory gets lighter → trust can be repaired. Without the wash, the grudge stays where it is and trust cannot recover. Each rewrite of the grudge at recall is written to the ledger like any other change (Part I §4, rule 6).
 
 The *ruler* that judges whether something is goodwill or malice is grown by the system itself; good and evil are not hard-coded as labels. This part has not yet been connected to the sandbox.
 
@@ -148,7 +148,7 @@ All validation was done in a rule-level sandbox: no language model, no body; eve
 | 60-day ring, re-run | Tester A, 7 configurations × 200 runs | All identical |
 | 60-day ring, blind | Tester B, full (unpublished) text specification only, with randomness | All identical to four decimal places |
 
-Both testers were AI model instances from other providers, not human reviewers and not the model that drafted this text. Tester B worked from the author's complete text specification, which includes the withheld mechanisms and is not published; the public text of this series is not sufficient for a rebuild. Exact agreement on runs with random noise also implies that the specification fixed the random-number generator and seeding.
+Both testers were AI model instances, not human reviewers. Tester B worked from the author's complete text specification, which includes the withheld mechanisms and is not published; the public text of this series is not sufficient for a rebuild. Exact agreement on runs with random noise also implies that the specification fixed the random-number generator and seeding.
 
 What the blind build shows is that the full specification is unambiguous and the arithmetic is consistent. It does not show that the design is valid or human-like.
 

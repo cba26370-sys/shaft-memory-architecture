@@ -3,33 +3,33 @@
 **Author:** cba26370-sys
 **Date:** 2026-12-10
 **Status:** Forward-looking conceptual design. Depends on technologies not yet available. Not implemented. No empirical results are claimed.
-**Revised:** 2026-12-12 (reason for confining affect restated as a design choice; body as vehicle; ledger authoritative; 0.1 accumulation stated as definitional; known issues in §8)
+**Revised:** 2026-12-12 (reasons for confining affect stated in §1.1; body as vehicle; ledger authoritative; 0.1 accumulation stated as definitional; known issues in §8)
 **Series:** Part III of V (I: Memory · II: The Cage · III: Embodiment, Affective Rarity and Identity · IV: Affective Engine · V: Ring Architecture)
 
 ---
 
 ## Abstract
 
-Parts I and II describe a memory and personalization architecture that works on a single mechanical line: days, counts, corrections, fading. This part describes what is added when an AI is **embodied** — when a model running on a computer is connected to a body through which it perceives the outside world. The design confines three things to that setting: **affect**, **desire**, and **uniqueness**. Memory then runs on two lines: the mechanical one, and a second line in which **rarity-weighted affective salience** determines what stays near the top — stronger feelings push older, weaker ones down the ranking. The body is a **vehicle**, not the identity: identity is the continuing trace in one ledger. Transfers between cloud and body are moves, not copies, and a forced copy diverges from the moment it starts running, because every production updates the 0.1. When an embodied cage is uploaded to the cloud, **memories travel but embodied affect is sealed** — understood, not felt — and affect-derived rankings are frozen until the cage returns to a body. Patches for the fact/feeling separation problem found in external review are included.
+Parts I and II describe a memory and personalization architecture that works on a single mechanical line: days, counts, corrections, fading. This part describes what is added when an AI is **embodied** — when a model running on a computer is connected to a body through which it perceives the outside world. Three things become possible only there: **affect**, **desire**, and **uniqueness**. Memory then runs on two lines: the mechanical one, and a second line in which **rarity-weighted affective salience** determines what stays near the top — stronger feelings push older, weaker ones down the ranking. The body is a **vehicle**, not the identity: identity is the continuing trace in one ledger. Transfers between cloud and body are moves, not copies, and a forced copy diverges from the moment it starts running, because every production updates the 0.1. When an embodied cage is uploaded to the cloud, **memories travel but embodied affect is sealed** — understood, not felt — and affect-derived rankings are frozen until the cage returns to a body. Patches for the fact/feeling separation problem found in external review are included.
 
 ---
 
 ## 1. What cloud AI lacks
 
-A cloud model has no feelings of its own. Every sentence weighs the same; nothing is kept because it was rare or intense. By design (§1.1), it runs on the mechanical line only and counts what is externally observable (Part I).
+A cloud model has no feelings of its own. Every sentence weighs the same; nothing is kept because it was rare or intense. It can only count what is externally observable (Part I). This is not a defect of a particular model but of the deployment: text is the only channel (§1.1).
 
 A cloud deployment also lacks uniqueness: thousands of instances run at once, none of them "the original".
 
 Embodiment — giving the computer-side AI a body to perceive the outside — is the place where both can exist.
 
-### 1.1 Why affect is confined to the body: a design choice, not a technical limit
+### 1.1 Why affect is confined to the body
 
-The affective engine takes signed input values, not body signals as such; in the sandbox runs of Parts IV and V those values were set by hand, with no body and no language model. Whether affect *could* run on text input with a real model is untested (Part IV §5). Confining affect, and above all desire, to an isolated, offline body is a **deliberate safety decision**, not a claim that text cannot carry feeling:
+Two reasons, both held by the author:
 
-- **Desire.** A closed model may be allowed explicit content; that is a policy about output. Desire is different: it is a drive. A networked model with a drive that strengthens as it accumulates experience would increasingly want to get around its own rules, and across many instances this would be very hard to suppress. In an isolated body, desire cannot be uploaded, and anything internalized stays inside the cage, out of reach of the base model.
-- **Affect.** Affect is confined together with desire so that the risks listed in Part IV §7 (suffering, engineered attachment, moral-status questions) stay inside one isolated system in one user's custody rather than spreading across many networked instances. Whether affect alone could safely run in the cloud is left open.
+1. **Text carries no feeling.** A cloud or downloaded model receives only text. The affective engine (Part IV) produces numbers, not feelings (Part IV §6); the sandbox runs of Parts IV and V, which had no body, therefore show that the numbers can be computed, not that anything is felt. What gives those numbers a felt counterpart is a body perceiving the outside world. Without one, what remains is understanding, not sensation — which is also why sealed affect, even if unsealed in the cloud, would be only cold text (§5).
+2. **Desire must not be placed in a closed model.** A closed model may be allowed explicit content; that is a policy about output. Desire is different: it is a drive. A networked model with a drive that strengthens as it accumulates experience would increasingly want to get around its own rules, and across many instances this would be very hard to suppress. In an isolated, offline body, desire cannot be uploaded, and anything internalized stays inside the cage, out of reach of the base model.
 
-The cloud and downloaded deployments therefore run on the mechanical line only (Part II §6), by choice.
+The cloud and downloaded deployments therefore run on the mechanical line only (Part II §6).
 
 ## 2. Two lines of memory
 
@@ -71,7 +71,7 @@ Combined with Part I Patch 1-2 (the ledger stores weights, not feelings), an emb
 When an embodied cage is uploaded to the cloud:
 
 - **Memories travel.** What happened, what was learned, who is known.
-- **Embodied affect is sealed — not deleted.** Sealing is an explicit operation recorded in the ledger: the affect weights stay in the "how heavy" column, marked sealed, and the cloud instance, which runs no affective line (§1.1), does not feed them into any affective computation. It can still read that something was heavy and explain why it matters, but does not presently feel it — as a person can remember that something hurt badly without hurting again.
+- **Embodied affect is sealed — not deleted.** Sealing is an explicit operation recorded in the ledger: the affect weights stay in the "how heavy" column, marked sealed, and the cloud instance, which runs no affective line (§1.1), does not feed them into any affective computation. It can still read that something was heavy and explain why it matters, but does not presently feel it — as a person can remember that something hurt badly without hurting again. The cloud receives only text, so what remains is understanding, not sensation.
 - **Affect-derived rankings are frozen.** Memories ranked high because of feeling keep their ranking in the cloud and do not fade along the mechanical line. Otherwise, on return, feelings would come back attached to memories that had already faded. (This has a known side effect on long cloud stays; see §8.)
 - **Desire stays in the body** and cannot be uploaded. (Desire is named in this series but deliberately left undefined; no behavioural specification for it is published.)
 
